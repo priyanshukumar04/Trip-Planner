@@ -86,14 +86,19 @@ CRITICAL: ONLY provide data for ${formData?.location}. Return pure JSON only, no
     }
   };
   const Saveaitrip = async (TripData) => {
-    const docId = Date.now().toString()
-    await setDoc(doc(db, "AiTrips", docId), {
-      userSelection: formData,
-      tripData: JSON.parse(TripData),
-    });
-    setLoading(false);
-    navigate('/view-trip/' + docId)
-  }
+  const user = JSON.parse(localStorage.getItem('user'));
+  const docId = Date.now().toString();
+
+  await setDoc(doc(db, "AiTrips", docId), {
+    userSelection: formData,
+    tripData: JSON.parse(TripData),
+    userEmail: user?.email,
+    id: docId,
+  });
+
+  setLoading(false);
+  navigate('/view-trip/' + docId);
+}
   const loadOptions = async (inputValue) => {
     if (!inputValue) return [];
 
